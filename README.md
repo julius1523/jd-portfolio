@@ -1,58 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Julius Dolana | Portfolio (CMS Version)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The earlier version of my portfolio: a full-stack site with a public side and an admin panel for managing its own content. The newer, static version built with Nuxt is in [my-portfolio](https://github.com/julius1523/my-portfolio).
 
-## About Laravel
+**Live site:** <https://jd-portfolio-ja7r.onrender.com/>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Portfolio home page](docs/home.png)
+![Portfolio admin page](docs/admin.png)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Public site**
+- Home, About, Projects, and Contact pages
+- Projects page with search and category filters
+- Contact form that saves messages and sends an email notification
+- Scroll-reveal animations and a responsive layout
+- Lightweight visitor tracking
 
-## Learning Laravel
+**Admin panel**
+- Secure login with Laravel Sanctum
+- Edit the Home, About, Projects, and Contact content without touching code
+- System settings for site name, logo, and primary color, applied to the theme
+- Account settings for profile photo, name, email, and password
+- File uploads with automatic WebP conversion for images
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Area | Tools |
+| --- | --- |
+| Frontend | Vue 3, Vuetify, Pinia, UnoCSS |
+| Backend | Laravel 13 (REST API), Laravel Sanctum |
+| Database | PostgreSQL (Neon in production) |
+| File storage | Cloudflare R2 with a Cloudflare Worker CDN |
+| Hosting | Render |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Run Locally
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+**Requirements:** PHP 8.3+, Composer, Node.js, PostgreSQL, and Ghostscript
 
 ```bash
-composer require laravel/boost --dev
+git clone <repository-url>
+cd <project-folder>
 
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Set your database connection and `GHOSTSCRIPT_BINARY` in `.env`, then run the migrations:
 
-## Contributing
+```bash
+php artisan migrate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Start the backend and frontend in two separate terminals:
 
-## Code of Conduct
+```bash
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm run dev
+```
 
-## Security Vulnerabilities
+`vite.config.js` is set to the author's local IP (`192.168.1.31`). Before starting, replace it in `server.hmr.host` and `server.cors.origin` with your own IPv4 address (run `ipconfig` on Windows), and add `<your-ip>:8000` to `SANCTUM_STATEFUL_DOMAINS` in `.env`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+To allow access over your network, start the backend with `php artisan serve --host=0.0.0.0` instead, then open `http://<your-ip>:8000`.
 
-## License
+## Status
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This repository is archived and is no longer updated.
